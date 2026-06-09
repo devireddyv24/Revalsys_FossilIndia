@@ -1,0 +1,116 @@
+package elements;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.openqa.selenium.By;
+
+import jxl.Sheet;
+import jxl.Workbook;
+import jxl.read.biff.BiffException;
+
+public class SEOElements {
+
+	public static File fi;
+	
+	public static Workbook wb;
+	public static Sheet rsh;
+	public static By ListPagePane;
+	
+		public static By Username = By.xpath("//*[@name='txtUserName']");
+		public static By Password = By.xpath("//*[@name='txtPassword']");
+		public static By Modules = By.xpath("(//*[text()='Modules'])[1]");
+		public static By Template = By.xpath("(//*[text()='Template'])[1]");
+		public static By AddTemplate = By.xpath("(//*[text()='Add Template'])[1]");
+		public static By publishadd = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_chkPublish']");
+		public static By Templatecategorydropdown = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$ddlTemplateCategory'])[1]");
+		public static By StyleSearchfield = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtSearch'])[1]");
+		public static By Stylebutton = By.xpath("//*[@name='ctl00$ContentPlaceHolder1$btnSearch']");
+		public static By Styleid1 = By.xpath("(//*[@id='ctl00_ContentPlaceHolder1_gvCategories_ctl02_rdbCategory'])[1]");
+		public static By Stylenamebind = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtCategoryType'])[1]");
+		public static By Templatename = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtTemplateName'])[1]");
+		public static By Templatetype = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$ddlTemplateTypes'])[1]");
+		public static By Templateurlas = By.xpath("(//*[@id='ctl00_ContentPlaceHolder1_chkIsURLAsTemplateName'])[1]");
+		public static By Templateurl = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtTemplateLinkURL'])[1]");
+		public static By Htmlupload = By.xpath("//*[@name='ctl00$ContentPlaceHolder1$fuHtmlUpload']");
+		public static By Css = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_fuCssUpload']");
+		public static By startdate = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtStartDate'])[1]");
+		public static By enddate = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtEndDate'])[1]");
+		public static By Metatitle = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtMetaTitle'])[1]");
+		public static By Metakeywords = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtMetaKeywords'])[1]");
+		public static By Metadescription = By.xpath("(//*[@name='ctl00$ContentPlaceHolder1$txtMetaDescription'])[1]");
+		public static By Save = By.xpath("(//*[@id='ctl00_ContentPlaceHolder1_lbnSave'])[1]");
+		public static By images = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_lnkbtnMedia']");
+		public static By publish = By.xpath("//*[@id='chkImagePublish']");
+		public static By Imageupload = By.xpath("//*[text()='Upload Image*']//following::input");
+		public static By saveimages = By.xpath("//*[@id='lnkSave']");
+		public static By Savemessage = By.xpath("//*[text()='Template updated successfully.']");
+		public static By Hour = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlStartHours']");
+		public static By Min = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlStartMinutes']");
+		public static By Meridian = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlStartMeridian']");
+		public static By Hourend = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlEndHours']");
+		public static By Minend = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlEndMinutes']");
+		public static By Meridianend = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlEndMeridian']");
+		public static By success = By.xpath("//*[text()='Template inserted successfully.']");
+		public static By saveclose = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_lbnSaveClose']");
+		public static By close = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_lnkbtnClose']");
+		public static By togglebutton = By.xpath("//*[@class='menuicon']");
+		public static By helpadd = By.xpath("//*[@id='anchelp-icon']");
+		public static By deletebutton = By.xpath("(//*[@id='spnDelete'])[1]");
+		public static By templatedelete = By.xpath("//*[text()='Template deleted successfully.']");
+		public static By closeimages = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_lnkbtnClose']");
+		public static By menubuttonview = By.xpath("//*[@class='menuicon']");
+		public static By viewpageopen = By.xpath("//*[@class='headding_text']");
+		public static By searchfield = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_txtSearch']");
+		public static By templatedropdown = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlTemplateCategory']");
+		public static By templatetype = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_ddlTemplateTypes']");
+		public static By dateview = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_txtStartDate']");
+		public static By enddateview = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_txtEndDate']");
+		public static By searchbutton = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_btnSearch']");
+		public static By helpview = By.xpath("//*[@id='anchelp-icon']");
+		public static By result1 = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_gvHomePageTemplates_ctl02_lnkbtnTitle']");
+		public static By startdategrid = By.xpath("(//*[@class='spndates'])[1]");
+		public static By enddategrid = By.xpath("(//*[@class='spndates'])[2]");
+		public static By templatecategory = By.xpath("(//*[@class='spncreatedby'])[1]");
+		public static By temptype = By.xpath("(//*[@class='spncreatedby'])[2]");
+		public static By createddate = By.xpath("(//*[@class='spncreatedby'])[3]");
+		public static By updateddate = By.xpath("((//*[@class='spnupdatedby']))[1]");
+		public static By publishview = By.xpath("((//*[@id='ctl00_ContentPlaceHolder1_gvHomePageTemplates_ctl02_chkPublised']))[1]");
+		public static By unpublishview = By.xpath("((//*[@id='ctl00_ContentPlaceHolder1_gvHomePageTemplates_ctl05_chkPublised']))[1]");
+		public static By edit = By.xpath("((//*[@id='ctl00_ContentPlaceHolder1_gvHomePageTemplates_ctl02_lnkbtnEdit']))[1]");
+		public static By updatemessage = By.xpath("//*[text()='template updated successfully']");
+		public static By norecords = By.xpath("//*[text()='No template(s) available.']");
+		public static By invalidsearch = By.xpath("//*[text()='Invalid search word.']");
+		public static By futurefromerr = By.xpath("//*[text()='End date should be greater than or equal to start date.']");
+		public static By invdate = By.xpath("//*[text()='Invalid start date.']");
+		public static By invtodate = By.xpath("//*[text()='Invalid end date.']");
+		public static By adderr1 = By.xpath("//*[text()='Enter template name.']");
+		public static By adderr2 = By.xpath("//*[text()='Select atleast one template type.']");
+		public static By adderr3 = By.xpath("//*[text()='Enter link URL.']");
+		public static By adderr4 = By.xpath("//*[text()='Please upload html document.']");
+		public static By adderr5 = By.xpath("//*[text()='Please upload css document.']");
+		public static By adderr6 = By.xpath("//*[text()='Enter start date.']");
+		public static By adderr7 = By.xpath("//*[text()='Select start time.']");
+		public static By adderr8 = By.xpath("//*[text()='Enter end date.']");
+		public static By adderr9 = By.xpath("//*[text()='Select end time.']");
+		public static By adderr10 = By.xpath("//*[text()='Invalid template name.']");
+		public static By htmlerr = By.xpath("//*[text()='Please upload the files with extention .html only.']");
+		public static By csserr = By.xpath("//*[text()='Please upload the files with extention .css only.']");
+		public static By tempurl = By.xpath("//*[text()='Template URL already exists.']");
+		public static By frameid = By.xpath("//*[@id='ctl00_ContentPlaceHolder1_iframeMedia']");
+		public static By imageinserted = By.xpath("//*[text()='Image inserted successfully.']");
+		public static By image1 = By.xpath("//*[@id='gvHomePageTemplateImage_ctl02_Img1']");
+		public static By image2 = By.xpath("//*[@id='gvHomePageTemplateImage_ctl03_Img1']");
+		public static By image3 = By.xpath("//*[@id='gvHomePageTemplateImage_ctl04_Img1']");
+		public static By image4 = By.xpath("//*[@id='gvHomePageTemplateImage_ctl05_Img1']");
+		public static By imageerror=By.xpath("//*[text()='please upload the files with extention .jpg, .jpeg, .gif, .bmp, .png, .svg, .woff, .woff2, .ttf, .eot, .webp only.']");
+		public static By delete=By.xpath("(//*[@id='spnDelete'])[1]");
+		public static By checkbox=By.xpath("(//*[@id='gvHomePageTemplateImage_ctl02_chkImage'])[1]");
+		public static By deletetext=By.xpath("//*[text()='Image deleted successfully.']");
+		public static By All=By.xpath("//*[@id='gvHomePageTemplateImage_ctl01_chkSelectAllCheckboxes']");
+		public static By deletebuttonadd=By.xpath("//*[@id='lnkbtnDeleteImage']");
+		public static By deleteallimages=By.xpath("//*[contains(text(),'No Image')]");
+		public static By closebutton=By.xpath("//*[@id='ctl00_ContentPlaceHolder1_lnkbtnClose']");
+		public static By Homepageheading = By.xpath("(//*[@class='usp-section mob-hide'])[1]");
+	}
+

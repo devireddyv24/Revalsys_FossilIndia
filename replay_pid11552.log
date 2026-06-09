@@ -1,0 +1,5 @@
+JvmtiExport can_access_local_variables 247
+JvmtiExport can_hotswap_or_post_breakpoint 224
+JvmtiExport can_post_on_exceptions 191
+# -1958191068 ciObject found
+compile java/util/stream/Collectors$CollectorImpl finisher ()Ljava/util/function/Function; -1 1

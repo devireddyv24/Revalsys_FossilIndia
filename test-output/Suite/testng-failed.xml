@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
+  <listeners>
+    <listener class-name="Listner.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Test(failed)">
+    <classes>
+      <class name="Scenario3.Scenario_3_Delivered">
+        <methods>
+          <include name="Order_ManifestGenerated"/>
+          <include name="Order_Delivered"/>
+          <include name="PendingOrders"/>
+          <include name="Order_ManifestFailure"/>
+          <include name="OrderScanforRTS"/>
+          <include name="setUp"/>
+          <include name="ended"/>
+          <include name="Order_PRS_through_SIBM"/>
+          <include name="Order_Shipped"/>
+          <include name="Ordernumber_SystemVerified"/>
+          <include name="validatingAmount"/>
+          <include name="Readytoscan"/>
+        </methods>
+      </class> <!-- Scenario3.Scenario_3_Delivered -->
+    </classes>
+  </test> <!-- Test(failed) -->
+</suite> <!-- Failed suite [Suite] -->

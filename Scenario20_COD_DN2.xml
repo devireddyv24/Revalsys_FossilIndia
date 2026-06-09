@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Scenario20_COD_DN2">
+  <test thread-count="5" name="Test">
+    <classes>
+      <class name="Scenario20_COD_DN2.Scenario_20_OrderPlacing"/>
+      <class name="Scenario20_COD_DN2.Scenario_20_1QCOK_1QCNO"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Scenario20_COD_DN2 -->

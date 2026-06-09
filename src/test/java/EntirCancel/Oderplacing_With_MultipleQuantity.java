@@ -1,0 +1,231 @@
+package EntirCancel;
+
+import java.awt.AWTException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.text.DecimalFormat;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
+import org.apache.commons.io.FileUtils;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import com.google.common.base.CharMatcher;
+import com.klm.base.BaseSetup;
+import com.klm.elements.Thank_You_Page_Script_Elements;
+import com.relevantcodes.extentreports.ExtentReports;
+import com.relevantcodes.extentreports.ExtentTest;
+import com.relevantcodes.extentreports.LogStatus;
+import com.wsi.UILogin.WsiUILogin;
+
+import Excels.Excels;
+import jxl.Sheet;
+import jxl.Workbook;
+import jxl.read.biff.BiffException;
+import jxl.write.Label;
+import jxl.write.WritableSheet;
+import jxl.write.WritableWorkbook;
+import utils.CommonUtils;
+
+import java.awt.AWTException;
+
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import com.klm.base.BaseSetup;
+import com.klm.elements.Thank_You_Page_Script_Elements;
+
+import Excels.Excels;
+import jxl.Sheet;
+import jxl.read.biff.BiffException;
+import utils.CommonUtils;
+
+public class Oderplacing_With_MultipleQuantity extends  BaseSetup {
+	public Thank_You_Page_Script_Elements Elements;
+	public Sheet sheet;
+	public Sheet sheet1;
+	public static File fi;
+	public static Workbook wb;
+	public static Sheet s;
+	public String Ordernumber;
+	public JavascriptExecutor JS;
+	public static String Multiplestatus = "Multiple Statuses";
+	public static String ReturnAWB = "Return AWB Assigned";
+	public static String ReturnPicked = "Return Picked";
+	public static String ReturnReceived = "Return Received";
+	public static String QCok = "Return QC OkReturn QC Ok";
+	public static String ReturnAccepted = "Return Accepted";
+	public static String OMSStatus = "Refund Initiated";
+	public static String RTOinitiated = "RTO Initiated";
+	public static String Approved = "Approved";
+	String ReasonSelect = "D3-Product quality is not good";
+	String ReturnReasonSelect = "E34-Wrong product delivery";
+	
+
+
+	// open browser
+	@BeforeTest
+	public void setUp() throws BiffException, AWTException, Exception {
+		System.out.println("Scenario 2 started");
+		driver = getDriver();
+		driver.manage().window().maximize();
+		Elements = PageFactory.initElements(driver, Thank_You_Page_Script_Elements.class);
+		sheet = CommonUtils.readExcelSheet(Excels.filepath1 + "Thank You Page TestData_Sasikanth.xls", 0);
+		sheet1 = CommonUtils.readExcelSheet(Excels.filepath1 + "WSI - Regression Scenarios.xls", 0);
+
+		// Login to UI
+		driver.get(baseUrll);
+
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		CommonUtils.Authonitication_Login(driver);
+		CommonUtils.Thread_Sleep(6);
+		System.out.println("Authonitication Successfully");
+		
+			WsiUILogin.login(driver);
+	
+		Thread.sleep(6000);
+			
+		
+		
+		// Elements.Existing_User_Radio_Btn.click();
+		CommonUtils.Reports("Scenario_2_EnatirCancel//EnatirCancel.html", "Regression_Scenarios");
+		CommonUtils.ModuleName = "Scenario_2_TC001755";
+
+
+	}
+
+	@Test(priority = 1)
+	public void orderpalcingUI() throws Exception {
+		driver.get(baseUrll);
+		
+		//Excel to write 
+		
+		/*
+		 * File fi1 = new File("F:\\Sample\\Revalshop\\Excels\\myexcel.xls");//EXCEL FOR
+		 * WRITING Workbook wb1= Workbook.getWorkbook(fi1); WritableWorkbook wbb1 =
+		 * Workbook.createWorkbook(fi1, wb1); WritableSheet ws1 = wbb1.getSheet(0);
+		 */
+		try {
+			driver.findElement(By.xpath("//*[text()=' Ok ']")).click();
+			}
+			catch (Exception e) {
+				// TODO: handle exception
+			}
+		
+		for(int i=0;i<2;i++) {
+		CommonUtils.Thread_Sleep(5);
+
+		Elements.Search_icon.click();
+		CommonUtils.Thread_Sleep(2);
+		Elements.Search_txt.sendKeys(CommonUtils.getExcelData(3, 3, sheet1)+Keys.ENTER);// search textbox //1st product
+		CommonUtils.Thread_Sleep(5);
+		//Elements.Home_Mens_First_Product.click();
+		JavascriptExecutor js6 = (JavascriptExecutor) driver;
+		js6.executeScript("arguments[0].click();", Elements.Home_Mens_First_Product);
+		CommonUtils.Thread_Sleep(5);
+		//Elements.Home_Mens_First_Product.click();
+		
+		CommonUtils.Thread_Sleep(5);
+		try {
+			if( driver.findElement(By.xpath("(//*[@class='pdpSizeLink'])[1]/span")).isDisplayed()) {
+				driver.findElement(By.xpath("(//*[@class='pdpSizeLink'])[1]/span")).click();
+				Elements.Add_To_Bag.click();
+			}}
+		catch (Exception e) {
+			//driver.findElement(By.xpath("(//*[@class='pdpSizeLink pdpfreesizelink'])[1]/span")).click();
+			Elements.Add_To_Bag.click();
+		}
+		CommonUtils.Thread_Sleep(5);
+		
+		}
+		
+		CommonUtils.Thread_Sleep(5);
+		CommonUtils.Thread_Sleep(3);
+		try {
+		Elements.Go_To_Bag.click();
+		CommonUtils.Thread_Sleep(3);	
+		Elements.Proceed_To_check_Out.click();
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			Elements.check_Out.click();
+		}
+		CommonUtils.Thread_Sleep(3);
+		/*CommonUtils.Thread_Sleep(3);
+		Elements.Choose_Address.click();
+		CommonUtils.Thread_Sleep(3);
+		Elements.Continue_To_Payment.click();*/
+		CommonUtils.Thread_Sleep(6);
+		
+		driver.switchTo().frame(driver.findElement(By.xpath("//iframe[@*='Checkout window']")));
+		Actions act=new Actions(driver);
+		
+		act.moveToElement(Elements.Net_Banking).perform();
+		Elements.Net_Banking.click();
+		CommonUtils.Thread_Sleep(3);
+		CommonUtils.scrolldown(200);
+		CommonUtils.Thread_Sleep(3);
+	//	Elements.Make_Payment.click();
+		CommonUtils.Thread_Sleep(6);
+		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(40));
+		wait.until(ExpectedConditions.visibilityOf(Elements.Net_Banking_Andra_Bank));
+		Elements.Net_Banking_Andra_Bank.click();
+		CommonUtils.Thread_Sleep(2);
+		driver.switchTo().defaultContent();
+		Set<String> WindowsIds=driver.getWindowHandles();
+	ArrayList<String> windowsid=new ArrayList<String>(WindowsIds);
+	driver.switchTo().window(windowsid.get(windowsid.size()-1));
+	
+	//	Elements.Net_Banking_Andra_Bank_Submit.click();
+		CommonUtils.Thread_Sleep(4);
+		WebDriverWait wait1=new WebDriverWait(driver, Duration.ofSeconds(30));
+		wait1.until(ExpectedConditions.visibilityOf(Elements.EntetOTP));
+		Elements.EntetOTP.sendKeys("123456");
+		CommonUtils.Thread_Sleep(4);
+		Elements.Net_Banking_Andra_Bank_login_Btn.click();
+		CommonUtils.Thread_Sleep(4);
+		Elements.Simulate_Success_Btn.click();
+		CommonUtils.Thread_Sleep(10);
+		driver.switchTo().window(windowsid.get(windowsid.size()-2));
+		String Quanity =driver.findElement(By.xpath("(//*[@class='col-3 font-600'])[2]//following::span[2]")).getText();
+		System.out.println(Quanity);
+		Ordernumber =driver.findElement(By.xpath("(//*[@class='col-6 col-lg-6 d-flex mb-2'])[2]/label")).getText();
+		System.out.println(Ordernumber);
+		scrolldown(300);
+		String SubTotal_In_UI =driver.findElement(By.xpath("(//*[@class='sub-total font-600'])[1]")).getText();
+		System.out.println(SubTotal_In_UI);
+		String Split_Subtotal =SubTotal_In_UI.replace("₹", "");
+		System.out.println(Split_Subtotal);
+//		String Shipping_In_UI =driver.findElement(By.xpath("(//*[@class='shipping-total-cost'])")).getText();
+//		System.out.println(Shipping_In_UI);
+//		String Split_Shipping_In_UI =SubTotal_In_UI.replace("₹.", "");
+//		System.out.println(Split_Shipping_In_UI);
+
+
+	}
+}
+
+

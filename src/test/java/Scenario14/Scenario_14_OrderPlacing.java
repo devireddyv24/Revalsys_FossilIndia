@@ -1,0 +1,111 @@
+package Scenario14;
+
+import java.awt.AWTException;
+import java.io.File;
+import java.time.Duration;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import com.klm.base.BaseSetup;
+import com.klm.elements.Thank_You_Page_Script_Elements;
+import com.wsi.UILogin.WsiUILogin;
+
+import Excels.Excels;
+import OrderPlacing.Orderplacing;
+import initiate_refund.Insertinexcel;
+import jxl.Sheet;
+import jxl.Workbook;
+import jxl.read.biff.BiffException;
+import utils.CommonUtils;
+
+public class Scenario_14_OrderPlacing extends  BaseSetup {
+	public Thank_You_Page_Script_Elements Elements;
+	public Sheet sheet;
+	public Sheet sheet1;
+	public static File fi;
+	public static Workbook wb;
+	public static Sheet s;
+	public String Ordernumber;
+	public JavascriptExecutor JS;
+	public static String Multiplestatus = "Multiple Statuses";
+	public static String ReturnAWB = "Return AWB Assigned";
+	public static String ReturnPicked = "Return Picked";
+	public static String ReturnReceived = "Return Received";
+	public static String QCok = "Return QC OkReturn QC Ok";
+	public static String ReturnAccepted = "Return Accepted";
+	public static String OMSStatus = "Refund Initiated";
+	public static String RTOinitiated = "RTO Initiated";
+	public static String Approved = "Approved";
+	
+
+
+	// open browser
+	@BeforeTest
+	public void setUp() throws BiffException, AWTException, Exception {
+		System.out.println(" Scenario 14 started   ");
+		driver = getDriver();
+		driver.manage().window().maximize();
+		Elements = PageFactory.initElements(driver, Thank_You_Page_Script_Elements.class);
+		sheet = CommonUtils.readExcelSheet(Excels.filepath1 + "Thank You Page TestData_Sasikanth.xls", 0);
+		sheet1 = CommonUtils.readExcelSheet(Excels.filepath1 + "Fossil- Regression Scenarios.xls", 0);
+
+		// Login to UI
+		driver.get(baseUrll);
+
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		CommonUtils.Authonitication_Login(driver);
+		CommonUtils.Thread_Sleep(6);
+		
+		//comment this line vamshi
+				//CommonUtils.UIlogin(driver);
+				
+				// uncoment this line later
+				WsiUILogin.login(driver);
+
+		// Elements.Existing_User_Radio_Btn.click();
+		CommonUtils.Reports("Scenario_14_OrderPlacing.html", "Regression_Scenarios");
+		CommonUtils.ModuleName = "Scenario_14_OrderPlacing";
+
+
+	}
+
+	@Test(priority = 1)
+	public void orderpalcingUI() throws Exception {
+		
+		//Excel to write 
+		
+		
+		/*
+		 * File fi1 = new File("F:\\Sample\\Revalshop\\Excels\\myexcel.xls");//EXCEL FOR
+		 * WRITING Workbook wb1= Workbook.getWorkbook(fi1); WritableWorkbook wbb1 =
+		 * Workbook.createWorkbook(fi1, wb1); WritableSheet ws1 = wbb1.getSheet(0);
+		 */
+		
+		CommonUtils.Thread_Sleep(5);
+		for (int i =46; i < 48; i++) {
+			String Productcode=CommonUtils.getExcelData(3, i, sheet1);
+			//Elements.Search_txt.sendKeys(CommonUtils.getExcelData(3, i, sheet1));// search textbox
+			Orderplacing.orderpalcingUI(driver,Productcode);
+		}
+		//Orderplacing.Place_COD(driver);
+		Orderplacing.Place_Prepaid(driver);
+		
+		driver.switchTo().defaultContent();
+		 WebElement ordernumber=driver.findElement(By.xpath("//span[contains(text(),'Order Number')]/..//span[2]"));
+		  WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(60));
+		  wait.until(ExpectedConditions.visibilityOf(ordernumber));
+		   Ordernumber=ordernumber.getText();
+		  System.out.println(Ordernumber);	
+		 Insertinexcel. writeToExcel(Excels.filepath1 + "Fossil- Regression Scenarios.xls", 0, 46, 2, Ordernumber);
+}
+}
+
+

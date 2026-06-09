@@ -1,0 +1,5 @@
+old.domain=www.abc.com
+new.domain=abc.xyz.com
+timeout.seconds=30
+headless.mode=true
+max.retries=3
